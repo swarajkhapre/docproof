@@ -1,10 +1,20 @@
 # DocProof
 
+[![CI](https://github.com/swarajkhapre/docproof/actions/workflows/ci.yml/badge.svg)](https://github.com/swarajkhapre/docproof/actions/workflows/ci.yml)
+
 Ask your documents a question, see the evidence behind the answer, and measure how good the answers are. Everything runs on your own computer through [Ollama](https://ollama.com). No API key, no cloud.
 
 - **Hybrid search.** BM25 for exact words and codes, vectors for meaning, merged into one ranking you can see.
 - **Tools.** Search, calculator, summarise, list files. A fast router picks one without an extra model call.
 - **Evals.** One click scores relevance, faithfulness, tool accuracy and correctness, and tests the judge model too.
+
+![The Ask page: a cited answer on the left, and on the right how keyword and vector search ranked each source](docs/ask.png)
+
+*The question shares almost no words with the document, so vector search finds the answer. This one was asked before, so it ran faster than a new question; typical times are under [Results](#results).*
+
+![The Evals page: scores for relevance, faithfulness, tool accuracy and correct answers, with charts by search type and question type](docs/evals.png)
+
+*A full run on the sample documents. The judge's 100% comes from 20 held-out test statements, a small sample.*
 
 ## Run it
 
@@ -144,3 +154,7 @@ Answer scores vary by a few points between runs, and the questions and labels we
 cd backend && python -m pytest        # 64 tests, no model needed
 cd web && npm install && npm run dev  # proxies /api to port 8000
 ```
+
+## License
+
+[MIT](LICENSE)
