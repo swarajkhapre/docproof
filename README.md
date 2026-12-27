@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/swarajkhapre/docproof/actions/workflows/ci.yml/badge.svg)](https://github.com/swarajkhapre/docproof/actions/workflows/ci.yml)
 
+**[Try the recorded demo](https://swarajkhapre.github.io/docproof/)**: the real interface, playing back answers recorded from the app.
+
 Ask your documents a question, see the evidence behind the answer, and measure how good the answers are. Everything runs on your own computer through [Ollama](https://ollama.com). No API key, no cloud.
 
 - **Hybrid search.** BM25 for exact words and codes, vectors for meaning, merged into one ranking you can see.
@@ -14,7 +16,7 @@ Ask your documents a question, see the evidence behind the answer, and measure h
 
 ![The Evals page: scores for relevance, faithfulness, tool accuracy and correct answers, with charts by search type and question type](docs/evals.png)
 
-*A full run on the sample documents. The judge's 100% comes from 20 held-out test statements, a small sample.*
+*A full run on the sample documents.*
 
 ## Run it
 
@@ -154,6 +156,8 @@ Answer scores vary by a few points between runs, and the questions and labels we
 cd backend && python -m pytest        # 64 tests, no model needed
 cd web && npm install && npm run dev  # proxies /api to port 8000
 ```
+
+The demo is published from `web/` on every push to `main`. To record new answers for it, start the app with only the sample documents loaded, then run `node scripts/record-demo.mjs http://localhost:8000 <run id>` in `web/`.
 
 ## License
 

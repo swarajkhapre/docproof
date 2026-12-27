@@ -45,6 +45,17 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
 .dot.ok { background: var(--good); }
 
+/* Recorded demo */
+.demo-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; padding: 9px 24px; background: var(--raised); font-size: 14px; color: var(--ink-2); }
+.demo-bar b { color: var(--ink); font-weight: 600; }
+.demo-bar a, .picker a { color: var(--ink); font-weight: 550; text-underline-offset: 3px; }
+.demo-note { margin-top: 14px; max-width: 62ch; padding: 11px 14px; border-radius: 8px; background: var(--surface); font-size: 15px; }
+.picker { position: sticky; bottom: 0; padding: 18px 0 20px; background: linear-gradient(transparent, var(--page) 18%); }
+.picker p { font-size: 14px; color: var(--ink-2); }
+.picker div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.picker button { padding: 9px 14px; border-radius: 8px; background: var(--raised); font-size: 15px; text-align: left; }
+.picker button:hover:not(:disabled) { background: var(--line); }
+
 /* Buttons */
 .primary, .secondary, .danger { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 8px; font-weight: 550; font-size: 15px; text-decoration: none; white-space: nowrap; transition: transform 0.1s, background 0.15s; }
 .primary { background: var(--ink); color: var(--page); }
@@ -240,7 +251,7 @@ details[open] .chevron { transform: rotate(90deg); }
 @media (max-width: 600px) {
   .bar { gap: 8px; padding: 0 12px; }
   .bar nav a { padding: 0 9px; }
-  .model { display: none; }
+  .model, .picker button:nth-child(n + 3) { display: none; }
   .page { padding: 24px 16px 48px; }
   .page-ask { padding-bottom: 0; }
   .score { flex-direction: column; align-items: flex-start; gap: 10px; }

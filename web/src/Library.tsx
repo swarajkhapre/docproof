@@ -1,7 +1,7 @@
 import { FileText, Trash2, Upload } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, type Doc, type UserCase } from "./api";
+import { api, DEMO, type Doc, type UserCase } from "./api";
 import { Notice } from "./ui";
 
 const size = (bytes: number) => (bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1e3))} KB` : `${(bytes / 1e6).toFixed(1)} MB`);
@@ -57,16 +57,16 @@ export function Library({ onChange }: { onChange: () => void }) {
     <>
       <div className="page-head">
         <h1>Library</h1>
-        <button className="secondary" onClick={() => act(api.loadSamples)} disabled={indexing}>Load sample documents</button>
+        {!DEMO && <button className="secondary" onClick={() => act(api.loadSamples)} disabled={indexing}>Load sample documents</button>}
       </div>
       {error && <Notice>{error}</Notice>}
-      <button className={dragging ? "drop over" : "drop"} onClick={() => input.current?.click()}
+      {DEMO ? <p className="muted">Eight documents about a fictional company. In the app itself, you add your own PDF, Markdown or text files here.</p> : <button className={dragging ? "drop over" : "drop"} onClick={() => input.current?.click()}
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); if (e.dataTransfer.files.length) upload(e.dataTransfer.files); }}>
         <Upload size={22} aria-hidden />
         <span>Drop files here or <u>choose files</u></span>
         <small>PDF, Markdown or text. Files stay on this computer.</small>
-      </button>
+      </button>}
       <input ref={input} type="file" multiple hidden accept=".pdf,.md,.txt"
         onChange={(e) => { if (e.target.files?.length) upload(e.target.files); e.target.value = ""; }} />
 
@@ -84,7 +84,7 @@ export function Library({ onChange }: { onChange: () => void }) {
                   <div className="progress"><motion.i animate={{ scaleX: d.total ? d.done / d.total : 0 }} transition={{ duration: 0.4 }} /></div>
                 )}
               </div>
-              {confirming === d.id ? (
+              {DEMO ? null : confirming === d.id ? (
                 <span className="row">
                   <button className="danger small" autoFocus onClick={() => act(() => api.deleteDocument(d.id))}>Delete</button>
                   <button className="quiet" onClick={() => setConfirming(null)}>Keep</button>

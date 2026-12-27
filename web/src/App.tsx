@@ -1,8 +1,9 @@
 import { Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, ask, type Status } from "./api";
+import { api, ask, DEMO, type Status } from "./api";
 import { Ask, type Turn } from "./Ask";
+import { REPO } from "./demoQuestions";
 import { Evals } from "./Evals";
 import { Library } from "./Library";
 
@@ -31,7 +32,10 @@ export function App() {
   useEffect(() => {
     refresh();
     const timer = setInterval(refresh, 15_000);
-    const onHash = () => setTab(tabFromHash());
+    const onHash = () => {
+      setTab(tabFromHash());
+      window.scrollTo(0, 0);
+    };
     window.addEventListener("hashchange", onHash);
     return () => {
       clearInterval(timer);
@@ -89,7 +93,7 @@ export function App() {
           ))}
         </nav>
         <div className="bar-end">
-          {status && (
+          {status && !DEMO && (
             <span className="model" title={status.problem ?? "Running locally through Ollama"}>
               <i className={status.ready ? "dot ok" : "dot bad"} aria-hidden />
               {status.ready ? status.chat_model : "Model not ready"}
@@ -100,6 +104,12 @@ export function App() {
           </button>
         </div>
       </header>
+      {DEMO && (
+        <p className="demo-bar">
+          <span><b>Recorded demo.</b> Real answers from DocProof running on a laptop, played back at their original speed.</span>
+          <a href={REPO}>Get the code</a>
+        </p>
+      )}
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           key={tab}

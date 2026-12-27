@@ -1,7 +1,8 @@
 import { ArrowUp, BookmarkPlus, Check, Square } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { api, type DoneEvent, type Hit, type RouteEvent, type Status } from "./api";
+import { api, DEMO, type DoneEvent, type Hit, type RouteEvent, type Status } from "./api";
+import { DEMO_QUESTIONS, REPO } from "./demoQuestions";
 import { Fusion } from "./Fusion";
 import { duration, Notice, percent, TOOL_NAMES } from "./ui";
 
@@ -85,7 +86,7 @@ export function Ask(props: {
             </div>
           ) : (
             <ul className="examples">
-              {EXAMPLES.map((text, i) => (
+              {(DEMO ? DEMO_QUESTIONS.filter((q) => !q.after).map((q) => q.question) : EXAMPLES).map((text, i) => (
                 <motion.li key={text} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i }}>
                   <button onClick={() => send(text)}>{text}</button>
                 </motion.li>
@@ -101,7 +102,7 @@ export function Ask(props: {
         ))}
       </div>
 
-      <form className="composer" onSubmit={(e) => { e.preventDefault(); send(draft); }}>
+      {DEMO ? turns.length > 0 && <Picker turns={turns} busy={busy} onPick={send} /> : <form className="composer" onSubmit={(e) => { e.preventDefault(); send(draft); }}>
         <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={1000} autoFocus
           aria-label="Question" placeholder={turns.length ? "Ask a follow-up or something new" : "Ask a question"} />
         {busy ? (
@@ -109,8 +110,27 @@ export function Ask(props: {
         ) : (
           <button className="send" disabled={!draft.trim()} aria-label="Ask"><ArrowUp size={19} /></button>
         )}
-      </form>
+      </form>}
     </>
+  );
+}
+
+/** Takes the place of the question box in the recorded demo. */
+function Picker({ turns, busy, onPick }: { turns: Turn[]; busy: boolean; onPick: (question: string) => void }) {
+  const asked = new Set(turns.map((t) => t.question));
+  const left = DEMO_QUESTIONS.filter((q) => !asked.has(q.question) && (!q.after || q.after === turns.at(-1)?.question));
+  const next = left.toSorted((a, b) => Number(!!b.after) - Number(!!a.after)).slice(0, 3);
+  return (
+    <div className="picker">
+      {next.length ? (
+        <>
+          <p>Ask next</p>
+          <div>{next.map((q) => <button key={q.question} disabled={busy} onClick={() => onPick(q.question)}>{q.question}</button>)}</div>
+        </>
+      ) : (
+        <p>That was every recorded question. <a href="#evals">See the eval scores</a> or <a href={REPO}>run DocProof on your own documents</a>.</p>
+      )}
+    </div>
   );
 }
 
@@ -153,7 +173,8 @@ function TurnView({ turn, innerRef }: { turn: Turn; innerRef?: React.Ref<HTMLEle
             Finished in {duration(turn.timing.total_ms)}.
           </p>
         )}
-        {turn.timing && hits.length > 0 && <SaveCase question={turn.question} hits={hits} />}
+        {DEMO && turn.timing && <DemoNote question={turn.question} />}
+        {!DEMO && turn.timing && hits.length > 0 && <SaveCase question={turn.question} hits={hits} />}
       </div>
 
       <aside className="evidence" aria-label="Evidence">
@@ -198,6 +219,11 @@ function TurnView({ turn, innerRef }: { turn: Turn; innerRef?: React.Ref<HTMLEle
       </aside>
     </motion.article>
   );
+}
+
+function DemoNote({ question }: { question: string }) {
+  const note = DEMO_QUESTIONS.find((q) => q.question === question)?.note;
+  return note ? <p className="demo-note">{note}</p> : null;
 }
 
 /** Renders plain text with lists, bold and clickable citations. Never injects HTML. */

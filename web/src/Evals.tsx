@@ -1,7 +1,7 @@
 import { Check, ChevronRight, Play, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
-import { api, type Item, type Metrics, type Progress, type RouterMode, type Run, type Status, type Suite, type Usage } from "./api";
+import { api, DEMO, type Item, type Metrics, type Progress, type RouterMode, type Run, type Status, type Suite, type Usage } from "./api";
 import { Confusion, ModeChart, MODES, Score } from "./charts";
 import { duration, Notice, percent, Segmented, TOOL_NAMES } from "./ui";
 
@@ -78,7 +78,7 @@ export function Evals({ status }: { status: Status | null }) {
     <>
       <div className="page-head">
         <h1>Evals</h1>
-        <div className="run-controls">
+        {!DEMO && <div className="run-controls">
           <Segmented label="How much to test" value={suite} onChange={setSuite} disabled={!!active}
             options={[{ value: "fast", label: "Fast" }, { value: "standard", label: "Standard" }, { value: "full", label: "Full" }]} />
           <Segmented label="Router" value={router} onChange={setRouter} disabled={!!active}
@@ -88,9 +88,9 @@ export function Evals({ status }: { status: Status | null }) {
           ) : (
             <button className="primary" onClick={start} disabled={!status?.ready}><Play size={15} fill="currentColor" aria-hidden /> Run evals</button>
           )}
-        </div>
+        </div>}
       </div>
-      {!active && <p className="muted suite-note">{SUITE_NOTES[suite]}</p>}
+      {!active && <p className="muted suite-note">{DEMO ? "Two recorded runs, listed at the bottom. In the app itself, one click runs them again." : SUITE_NOTES[suite]}</p>}
       {error && <Notice>{error}</Notice>}
 
       {active && (
@@ -122,7 +122,7 @@ export function Evals({ status }: { status: Status | null }) {
           <section className="scores card" aria-label="Main scores">
             <Score label="Relevance" score={relevance(m)} note={`${m.retrieval.n} searches, nDCG@5`} delta={delta(relevance(m), relevance(before))} />
             <Score label="Faithfulness" score={m.answers?.faithfulness}
-              note={m.answers?.faithfulness_n ? `${m.answers.faithfulness_n} answers. The judge is right ${percent(m.judge?.accuracy)} of the time` : unmeasured}
+              note={m.answers?.faithfulness_n ? `${m.answers.faithfulness_n} answers. ${m.judge ? `The judge got ${Math.round(m.judge.accuracy * m.judge.n)} of ${m.judge.n} test statements right` : ""}` : unmeasured}
               delta={delta(m.answers?.faithfulness, sameJudge ? before?.answers?.faithfulness : null)} />
             <Score label="Tool accuracy" score={m.tools?.accuracy} note={m.tools ? `${m.tools.n} questions` : "Not measured yet"}
               delta={delta(m.tools?.accuracy, before ? before.tools?.accuracy : null)} />

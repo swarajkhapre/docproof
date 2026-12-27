@@ -8,3 +8,4 @@ storage
 .git
 backend/tests
 docs
+web/dist-demo

@@ -134,7 +134,11 @@ export interface Progress {
   stage_started?: number;
 }
 
+/** True in the build for GitHub Pages, which has no server and plays back recorded answers. */
+export const DEMO = import.meta.env.MODE === "demo";
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (DEMO) return (await import("./demo")).replay(path) as T;
   let response: Response;
   try {
     response = await fetch(`/api${path}`, init);
@@ -176,6 +180,10 @@ export const api = {
 };
 
 export async function* ask(question: string, previous: string | null, signal: AbortSignal): AsyncGenerator<AskEvent> {
+  if (DEMO) {
+    yield* (await import("./demo")).replayAnswer(question, signal);
+    return;
+  }
   const response = await fetch("/api/ask", { ...post({ question, previous }), signal });
   if (!response.ok || !response.body) throw new Error(`The request failed (${response.status}).`);
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
