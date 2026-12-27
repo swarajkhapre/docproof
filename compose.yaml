@@ -1,0 +1,31 @@
+# Uses the Ollama already installed on this computer:
+#   docker compose up --build
+#
+# Runs Ollama in a container too, and downloads the models on first start:
+#   docker compose -f compose.yaml -f compose.ollama.yaml up --build
+name: docproof
+
+services:
+  app:
+    build: .
+    image: docproof:latest
+    # Published on this computer only. There is no login, so don't expose it to a network as is.
+    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+      CHAT_MODEL: ${CHAT_MODEL:-llama3.2}
+      EMBED_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+      JUDGE_MODEL: ${JUDGE_MODEL:-}
+      OLLAMA_NUM_GPU: ${OLLAMA_NUM_GPU:-}
+      ROUTER: ${ROUTER:-semantic}
+      TOP_K: ${TOP_K:-4}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["data:/data"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  data:

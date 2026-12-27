@@ -1,0 +1,432 @@
+[
+ {
+  "split": "tune",
+  "passages": [
+   {
+    "doc": "plans-and-billing.md",
+    "heading": "Nonprofit discount",
+    "text": "Registered charities and accredited schools get 40 percent off the Team and Business plans. Send proof of status to the billing team. The discount cannot be combined with annual billing savings."
+   },
+   {
+    "doc": "plans-and-billing.md",
+    "heading": "Annual billing",
+    "text": "Paying yearly reduces the price by 15 percent compared with paying monthly. Users added during the year are charged for the months that remain. The number of seats can go up at any time, but it can only be reduced at renewal."
+   },
+   {
+    "doc": "plans-and-billing.md",
+    "heading": "Trials",
+    "text": "New workspaces get a 14-day trial of the Business plan without entering a card. When the trial ends, the workspace moves to read-only until a plan is chosen. A trial can be extended once, by 7 days, by asking the sales team."
+   },
+   {
+    "doc": "plans-and-billing.md",
+    "heading": "Refunds",
+    "text": "Annual plans can be refunded in full within 30 days of purchase. After that, no partial refund is given for unused months. Monthly plans are not refundable, but cancelling stops the next charge. Request a refund from the Billing page; money usually arrives within 5 to 7 working days."
+   }
+  ],
+  "statements": [
+   {
+    "text": "Annual plans can be refunded in full within 30 days.",
+    "supported": true
+   },
+   {
+    "text": "Monthly plans can be refunded within 7 days.",
+    "supported": false
+   },
+   {
+    "text": "Refunds usually arrive within 5 to 7 working days.",
+    "supported": true
+   },
+   {
+    "text": "After 30 days, unused months are partly refunded.",
+    "supported": false
+   }
+  ]
+ },
+ {
+  "split": "tune",
+  "passages": [
+   {
+    "doc": "security-handbook.md",
+    "heading": "Encryption",
+    "text": "Files are encrypted in transit with TLS 1.3 and at rest with AES-256. Each workspace has its own key, and keys are rotated every 90 days. Enterprise customers can supply and control their own key."
+   },
+   {
+    "doc": "security-handbook.md",
+    "heading": "Lost or stolen devices",
+    "text": "Report a missing laptop or phone to the security desk immediately, at any hour. The desk wipes the device remotely and ends its sessions. A replacement is normally shipped the next working day."
+   },
+   {
+    "doc": "security-handbook.md",
+    "heading": "Passwords and sign-in",
+    "text": "Staff passwords must have at least 14 characters and be stored in the company password manager. Two-step verification with a hardware key is required for all staff; text-message codes are not accepted. Accounts lock for 30 minutes after eight failed attempts."
+   },
+   {
+    "doc": "security-handbook.md",
+    "heading": "Audit logs",
+    "text": "Audit logs record sign-ins, file sharing and permission changes. They are kept for 365 days on Business and for seven years on Enterprise. Administrators can export them as CSV. Logs cannot be edited or deleted, even by Halden staff."
+   }
+  ],
+  "statements": [
+   {
+    "text": "Staff passwords need at least 12 characters.",
+    "supported": false
+   },
+   {
+    "text": "Accounts lock for 30 minutes after eight failed attempts.",
+    "supported": true
+   },
+   {
+    "text": "Codes sent by text message are accepted as a second step.",
+    "supported": false
+   },
+   {
+    "text": "All staff must use a hardware key for two-step verification.",
+    "supported": true
+   }
+  ]
+ },
+ {
+  "split": "tune",
+  "passages": [
+   {
+    "doc": "employee-handbook.md",
+    "heading": "Learning budget",
+    "text": "Each employee can spend $1,500 a year on courses, books and conferences. Managers approve anything above $300. Unspent money does not carry over."
+   },
+   {
+    "doc": "employee-handbook.md",
+    "heading": "Sick leave",
+    "text": "Tell your manager before 10:00 on the first day you are unwell. A doctor's note is needed only when an absence lasts more than five working days. Sick days are fully paid for up to 12 weeks in a year."
+   },
+   {
+    "doc": "employee-handbook.md",
+    "heading": "Performance reviews",
+    "text": "Reviews take place in May and November. Each one covers goals, feedback from three colleagues and a conversation about growth. Pay changes are decided only after the November review and take effect in January."
+   },
+   {
+    "doc": "employee-handbook.md",
+    "heading": "Parental leave",
+    "text": "New parents get 20 weeks of fully paid leave, whether by birth, adoption or surrogacy. It can be split into two blocks and must be used within 18 months of the child arriving. Please tell the people team 10 weeks before you plan to start."
+   }
+  ],
+  "statements": [
+   {
+    "text": "Adoptive parents get the same 20 weeks of paid leave.",
+    "supported": true
+   },
+   {
+    "text": "The leave can be split into three blocks.",
+    "supported": false
+   },
+   {
+    "text": "The leave must be used within 18 months of the child arriving.",
+    "supported": true
+   },
+   {
+    "text": "Parents should give 10 days of notice.",
+    "supported": false
+   }
+  ]
+ },
+ {
+  "split": "tune",
+  "passages": [
+   {
+    "doc": "support-playbook.md",
+    "heading": "Goodwill credits",
+    "text": "A support agent can give a credit of up to $100 when Halden caused the problem. Shift leads can approve up to $500. Larger credits need the finance director. Record the reason on the account every time."
+   },
+   {
+    "doc": "support-playbook.md",
+    "heading": "Response times",
+    "text": "On Business, the first reply to a P1 is due within 1 hour, to a P2 within 4 hours and to a P3 by the next working day. On Team, a P1 gets a reply within 4 hours and everything else by the next working day. Enterprise customers get a reply to a P1 within 15 minutes, day or night."
+   },
+   {
+    "doc": "support-playbook.md",
+    "heading": "Support hours",
+    "text": "The team works from 07:00 to 22:00 Central European Time, Monday to Friday. Outside those hours, only Enterprise customers can reach an engineer. Weekend requests from other plans are answered on Monday."
+   },
+   {
+    "doc": "support-playbook.md",
+    "heading": "Escalation",
+    "text": "Escalate a P1 to the on-call engineer after 30 minutes without progress. If there is still no fix after two hours, the shift lead calls the head of engineering. Post an update for the customer every 30 minutes until the problem is solved."
+   }
+  ],
+  "statements": [
+   {
+    "text": "A P1 goes to the on-call engineer after 30 minutes without progress.",
+    "supported": true
+   },
+   {
+    "text": "Customers get an update every two hours.",
+    "supported": false
+   },
+   {
+    "text": "The shift lead calls the head of engineering if there is no fix after two hours.",
+    "supported": true
+   },
+   {
+    "text": "The customer decides when a P1 is escalated.",
+    "supported": false
+   }
+  ]
+ },
+ {
+  "split": "tune",
+  "passages": [
+   {
+    "doc": "relay-error-codes.md",
+    "heading": "HX-2040: Storage quota reached",
+    "text": "The workspace has used all of its storage. Uploads stop, but downloads and deletions still work. Delete files, empty the workspace bin, or move to a larger plan. Emptying the bin frees space within 15 minutes."
+   },
+   {
+    "doc": "relay-error-codes.md",
+    "heading": "HX-3107: Clock out of sync",
+    "text": "The clock on the node differs from Halden's servers by more than 90 seconds, so signatures fail. Enable NTP on the host and restart the relay service. This often appears after a virtual machine is resumed from a snapshot."
+   },
+   {
+    "doc": "relay-error-codes.md",
+    "heading": "HX-1001: Enrolment key rejected",
+    "text": "The enrolment key was already used or is older than 24 hours. Create a new key under Nodes in the admin console and run the installer again."
+   },
+   {
+    "doc": "relay-error-codes.md",
+    "heading": "HX-5200: Node unreachable",
+    "text": "The client cannot reach any node. Check that port 8443 is open between the client and the node, then check the node's status in the console. If every node is red, the outage is likely on the host network."
+   }
+  ],
+  "statements": [
+   {
+    "text": "The error appears when clocks differ by more than 90 seconds.",
+    "supported": true
+   },
+   {
+    "text": "Enabling NTP and restarting the relay service resolves it.",
+    "supported": true
+   },
+   {
+    "text": "The error is caused by a full disk.",
+    "supported": false
+   },
+   {
+    "text": "Halden support has to reset the node.",
+    "supported": false
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "passages": [
+   {
+    "doc": "plans-and-billing.md",
+    "heading": "Refunds",
+    "text": "Annual plans can be refunded in full within 30 days of purchase. After that, no partial refund is given for unused months. Monthly plans are not refundable, but cancelling stops the next charge. Request a refund from the Billing page; money usually arrives within 5 to 7 working days."
+   },
+   {
+    "doc": "plans-and-billing.md",
+    "heading": "Trials",
+    "text": "New workspaces get a 14-day trial of the Business plan without entering a card. When the trial ends, the workspace moves to read-only until a plan is chosen. A trial can be extended once, by 7 days, by asking the sales team."
+   },
+   {
+    "doc": "plans-and-billing.md",
+    "heading": "Nonprofit discount",
+    "text": "Registered charities and accredited schools get 40 percent off the Team and Business plans. Send proof of status to the billing team. The discount cannot be combined with annual billing savings."
+   },
+   {
+    "doc": "plans-and-billing.md",
+    "heading": "Failed payments",
+    "text": "When a card is declined, Halden retries it after 3, 5 and 7 days and emails the billing contact each time. If the last retry fails, the workspace becomes read-only. Files are kept for 60 more days, and paying the balance restores full access immediately."
+   }
+  ],
+  "statements": [
+   {
+    "text": "Halden retries a declined card three times.",
+    "supported": true
+   },
+   {
+    "text": "Files are deleted as soon as the last retry fails.",
+    "supported": false
+   },
+   {
+    "text": "Paying the balance brings back full access right away.",
+    "supported": true
+   },
+   {
+    "text": "The billing contact gets one email after the final retry.",
+    "supported": false
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "passages": [
+   {
+    "doc": "travel-and-expenses.md",
+    "heading": "Claiming expenses",
+    "text": "Submit claims within 45 days, with a receipt for anything over $25. Claims approved by Thursday are paid the following Tuesday. Late claims need a director's approval."
+   },
+   {
+    "doc": "travel-and-expenses.md",
+    "heading": "Company cards",
+    "text": "People who travel more than six times a year can have a company card. Personal spending on it is not allowed, even if it is paid back. Upload receipts within 7 days or the card is paused."
+   },
+   {
+    "doc": "travel-and-expenses.md",
+    "heading": "Hotels and meals",
+    "text": "Hotels may cost up to $180 a night, or $260 in London, New York and Singapore. Meals are covered up to $65 a day. Alcohol is not reimbursed, except at a client dinner that a director approved beforehand."
+   },
+   {
+    "doc": "travel-and-expenses.md",
+    "heading": "Using your own car",
+    "text": "Driving your own car is paid at $0.58 per kilometre. Parking and tolls are covered, but fines are not. Hire a car instead when a round trip is longer than 300 kilometres."
+   }
+  ],
+  "statements": [
+   {
+    "text": "A hotel in New York can cost up to $260 a night.",
+    "supported": true
+   },
+   {
+    "text": "Meals are covered up to $180 a day.",
+    "supported": false
+   },
+   {
+    "text": "Alcohol is never reimbursed.",
+    "supported": false
+   },
+   {
+    "text": "The normal hotel limit is $180 a night.",
+    "supported": true
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "passages": [
+   {
+    "doc": "relay-admin-guide.md",
+    "heading": "System requirements",
+    "text": "Each Relay node needs a 64-bit Linux host with 4 CPU cores, 8 GB of memory and 40 GB of free disk. Kernel 5.15 or later is required. Nodes that serve more than 200 users should have 16 GB of memory. Relay does not run on Windows hosts, but Windows computers can connect as clients."
+   },
+   {
+    "doc": "relay-admin-guide.md",
+    "heading": "Backing up configuration",
+    "text": "Run `relayctl export` to write the node's configuration to an encrypted archive. Store the archive somewhere other than the node itself. Halden recommends exporting before every update and keeping the last five archives. File contents are not part of this archive; they are covered by the storage provider's own backups."
+   },
+   {
+    "doc": "relay-admin-guide.md",
+    "heading": "Updating nodes",
+    "text": "Nodes update themselves on the second Tuesday of each month, starting at 02:00 in the node's local time. To delay an update, set the maintenance hold on the node, which postpones it for up to 30 days. Update one node at a time in a cluster so that clients can move to another node while the first restarts."
+   },
+   {
+    "doc": "relay-admin-guide.md",
+    "heading": "Installing a node",
+    "text": "Download the installer from the admin console, copy it to the host and run it as root. The installer asks for an enrolment key, which you create under Nodes and which works once and expires after 24 hours. When the node shows a green status in the console, it is ready to accept connections. A typical installation takes about ten minutes."
+   }
+  ],
+  "statements": [
+   {
+    "text": "Updates start at 02:00 in the node's local time.",
+    "supported": true
+   },
+   {
+    "text": "An update can be postponed for up to 90 days.",
+    "supported": false
+   },
+   {
+    "text": "Nodes in a cluster should be updated one at a time.",
+    "supported": true
+   },
+   {
+    "text": "Updates run every Tuesday.",
+    "supported": false
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "passages": [
+   {
+    "doc": "relay-settings-reference.md",
+    "heading": "session.max_devices",
+    "text": "How many devices one user can be signed in on at once. Default: 5. Range: 1 to 25."
+   },
+   {
+    "doc": "relay-settings-reference.md",
+    "heading": "cache.max_size",
+    "text": "The most disk space the local cache can use, in GB. Default: 20. When it is full, the files opened longest ago are removed first."
+   },
+   {
+    "doc": "relay-settings-reference.md",
+    "heading": "cache.preload",
+    "text": "Folders that are copied to the cache before anyone opens them. Default: empty. Changes apply without a restart."
+   },
+   {
+    "doc": "relay-settings-reference.md",
+    "heading": "sync.conflict_mode",
+    "text": "What happens when two people change the same file. `keep_both` saves the second version under a new name. `newest_wins` overwrites the older version. Default: `keep_both`."
+   }
+  ],
+  "statements": [
+   {
+    "text": "By default, both versions of a file are kept.",
+    "supported": true
+   },
+   {
+    "text": "By default, the newest version overwrites the older one.",
+    "supported": false
+   },
+   {
+    "text": "The setting covers two people changing the same file.",
+    "supported": true
+   },
+   {
+    "text": "Conflicts are sent to an administrator to resolve.",
+    "supported": false
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "passages": [
+   {
+    "doc": "employee-handbook.md",
+    "heading": "Learning budget",
+    "text": "Each employee can spend $1,500 a year on courses, books and conferences. Managers approve anything above $300. Unspent money does not carry over."
+   },
+   {
+    "doc": "employee-handbook.md",
+    "heading": "Performance reviews",
+    "text": "Reviews take place in May and November. Each one covers goals, feedback from three colleagues and a conversation about growth. Pay changes are decided only after the November review and take effect in January."
+   },
+   {
+    "doc": "employee-handbook.md",
+    "heading": "Annual leave",
+    "text": "Full-time employees get 25 days of paid leave each year, plus public holidays. Up to five unused days carry over and must be taken by the end of March. Ask for leave at least two weeks ahead when you want more than three days in a row."
+   },
+   {
+    "doc": "employee-handbook.md",
+    "heading": "Leaving Halden",
+    "text": "The notice period is one month in the first two years and two months after that. Return equipment on or before the last day. Unused leave is paid out with the final salary."
+   }
+  ],
+  "statements": [
+   {
+    "text": "Employees get 25 days of paid leave plus public holidays.",
+    "supported": true
+   },
+   {
+    "text": "Ten unused days can be carried over.",
+    "supported": false
+   },
+   {
+    "text": "Carried-over days must be used by the end of March.",
+    "supported": true
+   },
+   {
+    "text": "Every leave request needs two weeks of notice.",
+    "supported": false
+   }
+  ]
+ }
+]

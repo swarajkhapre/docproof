@@ -1,0 +1,50 @@
+{
+  "search_documents": [
+    "What is the refund policy?",
+    "How do I reset my password?",
+    "What does error E-204 mean?",
+    "Who approves travel expenses?",
+    "How many vacation days do new employees get?",
+    "What are the steps to install the agent?",
+    "Which plan includes single sign-on?",
+    "What is the maximum file size allowed?",
+    "Why did my request fail with a timeout?",
+    "What is our policy on remote work?",
+    "How long are backups kept?",
+    "What happens when a payment is late?",
+    "How much does the premium plan cost per user?",
+    "When does the warranty expire?"
+  ],
+  "calculate": [
+    "Add up 340 and 912",
+    "What is twelve multiplied by nine?",
+    "Work out 7 percent of 1800",
+    "Divide 96 by 8",
+    "Compute the square root of 81"
+  ],
+  "list_documents": [
+    "Which documents do you have?",
+    "List all the files in the library",
+    "Show me everything that has been uploaded",
+    "How many files are indexed?",
+    "What sources can you search?",
+    "Give me the names of my documents"
+  ],
+  "summarise_document": [
+    "Summarise the onboarding guide",
+    "Give me an overview of the security handbook",
+    "What are the key points of the release notes document?",
+    "TL;DR of the pricing file",
+    "Can you recap the travel policy document?",
+    "Provide a short summary of the user manual"
+  ],
+  "reply_directly": [
+    "Hello",
+    "Hi there, how are you?",
+    "Thanks, that was helpful",
+    "Good morning",
+    "Who are you?",
+    "What are you able to do?",
+    "Okay, bye"
+  ]
+}

@@ -1,0 +1,4 @@
+# Same line endings everywhere, so files checked out on Windows work in Linux containers.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+web/package-lock.json linguist-generated
